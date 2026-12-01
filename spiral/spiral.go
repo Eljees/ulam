@@ -6,16 +6,19 @@ import (
 )
 
 type Spiral struct {
-	// Will hold the numbers up to (n) arranged in a spiral.
-	n        int
-	numbers  [][]int
+	// Will hold the numbers from (start) up to (end) arranged in a spiral.
+	start   int
+	end     int
+	numbers [][]int
 }
 
-func NewSpiral(n int) *Spiral {
+func NewSpiral(start, end int) *Spiral {
 	// Constructor for Spiral object. Makes the required space.
+	n := end - start + 1
+	
 	dim := int(math.Ceil(math.Sqrt(float64(n))))
 
-	mySpiral := Spiral{n: n}
+	mySpiral := Spiral{start: start, end: end}
 	mySpiral.numbers = make([][]int, dim)
 	for i := range dim {
 		mySpiral.numbers[i] = make([]int, dim)
@@ -27,11 +30,10 @@ func (sp *Spiral) FillSpiral() {
 	// Fill the Spiral object with the natural numbers.
 	dim := len(sp.numbers)
 	x := (dim - 1) / 2
-	y := x + (dim - 1) % 2
+	y := x + (dim-1)%2
 	mover := NewSpiralMove(x, y)
-	for i := range sp.n {
+	for i := range sp.end {
 		sp.numbers[y][x] = i + 1
 		x, y = mover.NextMove()
 	}
 }
-

@@ -42,7 +42,7 @@ func DefaultTTYRenderer(selector func(int) bool, dataSource *Spiral) *TTYRendere
 
 func (rr *TTYRenderer) Render() string {
 	// Render the Spiral object.
-	numberWidth := 1 + int(math.Log10(float64(rr.dataSource.n)))
+	numberWidth := 1 + int(math.Log10(float64(rr.dataSource.end)))
 	lines := make([]string, 0, len(rr.dataSource.numbers))
 	for _, rowOfNumbers := range rr.dataSource.numbers {
 		rowOfStrings := make([]string, 0, len(rowOfNumbers))
@@ -85,7 +85,7 @@ func formatNumber(n, maxWidth int, mark bool, openM, closeM string, highlightMod
 	}
 	if n == 0 {
 		if highlightMode == Mark {
-			return strings.Repeat(" ", maxWidth + 2)
+			return strings.Repeat(" ", maxWidth+2)
 		}
 		return strings.Repeat(" ", maxWidth)
 	}
@@ -96,6 +96,6 @@ func alignNumber(n, width int) string {
 	numStr := strconv.Itoa(n)
 	numLen := len(numStr)
 	post := (width - numLen) / 2
-	pre := post + (width - numLen ) % 2
+	pre := post + (width-numLen)%2
 	return strings.Repeat(" ", pre) + numStr + strings.Repeat(" ", post)
 }

@@ -29,7 +29,7 @@ func TestTTYRenderer_Render_Integers(t *testing.T) {
 			selector := func(n int) bool {
 				return false
 			}
-			sp := NewSpiral(tt.n)
+			sp := NewSpiral(1, tt.n)
 			sp.FillSpiral()
 			rr := DefaultTTYRenderer(selector, sp)
 			got := rr.Render()
@@ -57,7 +57,7 @@ func TestTTYRenderer_Render_Primality(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			s := sieve.NewSieve(tt.n)
 			selector := s.IsPrime
-			sp := NewSpiral(tt.n)
+			sp := NewSpiral(1, tt.n)
 			sp.FillSpiral()
 			rr := DefaultTTYRenderer(selector, sp)
 			got := rr.Render()
@@ -184,7 +184,7 @@ func TestTTYRenderer_Render(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			s := sieve.NewSieve(tt.n)
 			selector := s.IsPrime
-			sp := NewSpiral(tt.n)
+			sp := NewSpiral(1, tt.n)
 			sp.FillSpiral()
 			rr := NewTTYRenderer(selector, sp, tt.config)
 			got := rr.Render()

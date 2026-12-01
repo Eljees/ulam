@@ -6,21 +6,25 @@ import (
 
 func TestSpiral_NewSpiral(t *testing.T) {
 	cases := []struct {
-		// in: numbers to make space for
-		in   int
-		want [][]int
+		// start: number to start with in the center
+		start int
+		// end: numbers to make space for
+		end   int
+		wantNumbers [][]int
 	}{
-		{1, [][]int{{0}}},
-		{2, [][]int{{0, 0}, {0, 0}}},
-		{3, [][]int{{0, 0}, {0, 0}}},
-		{4, [][]int{{0, 0}, {0, 0}}},
-		{5, [][]int{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
-		{6, [][]int{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
+		{1, 1, [][]int{{0}}},
+		{3, 3, [][]int{{0}}},
+		{1, 2, [][]int{{0, 0}, {0, 0}}},
+		{1, 3, [][]int{{0, 0}, {0, 0}}},
+		{1, 4, [][]int{{0, 0}, {0, 0}}},
+		{1, 5, [][]int{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
+		{1, 6, [][]int{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
+		{3, 6, [][]int{{0, 0}, {0, 0}}},
 	}
 	for _, c := range cases {
-		got := NewSpiral(c.in).numbers
-		if !equalMatrices(got, c.want) {
-			t.Errorf("NewSpiral(%d)==%d, want: %d", c.in, got, c.want)
+		got := NewSpiral(c.start, c.end).numbers
+		if !equalMatrices(got, c.wantNumbers) {
+			t.Errorf("NewSpiral(%d, %d)==%d, want: %d", c.start, c.end, got, c.wantNumbers)
 		}
 	}
 }
@@ -28,8 +32,8 @@ func TestSpiral_NewSpiral(t *testing.T) {
 func TestSpiral_FillSpiral(t *testing.T) {
 	tests := []struct {
 		name string
-		// Fill the spiral up to (cn).
-		cn int
+		// Fill the spiral up to (end).
+		end int
 		// Wanted output
 		want [][]int
 	}{
@@ -47,11 +51,11 @@ func TestSpiral_FillSpiral(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			sp := NewSpiral(tt.cn)
+			sp := NewSpiral(1, tt.end)
 			sp.FillSpiral()
 			got := sp.numbers
 			if !equalMatrices(got, tt.want) {
-				t.Errorf("FillSpiral on Spiral(%d)==%d, want: %d", tt.cn, got, tt.want)
+				t.Errorf("FillSpiral on Spiral(%d)==%d, want: %d", tt.end, got, tt.want)
 			}
 		})
 	}
