@@ -7,23 +7,24 @@ type Sieve struct {
 	primes []bool
 }
 
-func NewSieve(n int) *Sieve {
+// Generate a Sieve for testing primality up to (max)
+func NewSieve(max int) *Sieve {
 	// Prepare a Sieve
 	s := Sieve{}
-	if n < 3 {
+	if max < 3 {
 		return &s
 	}
-	s.primes = make([]bool, n / 2)
-	s.fillSieve(n)
+	s.primes = make([]bool, max / 2)
+	s.fillSieve(max)
 	return &s
 }
 
-func (s *Sieve)fillSieve(n int) {
+func (s *Sieve)fillSieve(max int) {
 	primes := s.primes
 	for i := range(primes) {
 		primes[i] = true
 	}
-	end := int(math.Sqrt(float64(n)))
+	end := int(math.Sqrt(float64(max)))
 	end_index := (end - 3 / 2)
 	for index := 0; index <= end_index; index++ {
 		if !primes[index] {
@@ -42,6 +43,8 @@ func removeNumber(arr []bool, number int) []bool {
 	return arr
 }
 
+// Test for primality
+// Note: it panics if (n) is greater than (max) with which the Sieve was created
 func (s *Sieve)IsPrime(n int) bool {
 	if n < 2 {
 		return false

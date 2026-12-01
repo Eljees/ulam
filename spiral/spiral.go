@@ -12,13 +12,11 @@ type Spiral struct {
 	numbers [][]int
 }
 
-func NewSpiral(start, end int) *Spiral {
-	// Constructor for Spiral object. Makes the required space.
-	n := end - start + 1
-	
+func NewSpiral(start, n int) *Spiral {
+	// Constructor for Spiral object. Makes the required space.	
 	dim := int(math.Ceil(math.Sqrt(float64(n))))
 
-	mySpiral := Spiral{start: start, end: end}
+	mySpiral := Spiral{start: start, end: start + n - 1}
 	mySpiral.numbers = make([][]int, dim)
 	for i := range dim {
 		mySpiral.numbers[i] = make([]int, dim)
