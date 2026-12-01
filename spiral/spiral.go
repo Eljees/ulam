@@ -30,10 +30,10 @@ func (sp *Spiral) FillSpiral() {
 	// Fill the Spiral object with the natural numbers.
 	dim := len(sp.numbers)
 	x := (dim - 1) / 2
-	y := x + (dim-1)%2
+	y := x + (dim - 1) % 2
 	mover := NewSpiralMove(x, y)
-	for i := range sp.end {
-		sp.numbers[y][x] = i + 1
+	for i := sp.start; i <= sp.end; i++ {
+		sp.numbers[y][x] = i
 		x, y = mover.NextMove()
 	}
 }
