@@ -8,6 +8,7 @@ import (
 )
 
 func main() {
+	start := flag.Int("start", 1, "generate Ulam's spiral beginning with")
 	n := flag.Int("n", 150, "generate Ulam's spiral up to n")
 	h := flag.Bool("h", false, "get help")
 	m1 := flag.String("m1", "[", "opening mark")
@@ -36,7 +37,7 @@ func main() {
 		return
 	}
 	sv := sieve.NewSieve(*n)
-	sp := spiral.NewSpiral(*n)
+	sp := spiral.NewSpiral(*start, *n)
 	sp.FillSpiral()
 	config := spiral.TTYRendererConfig{
 		HighlightMode: hlm,
